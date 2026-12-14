@@ -1,0 +1,29 @@
+{
+  "name": "@job-search/worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "test": "vitest run",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@job-search/ai": "workspace:*",
+    "@job-search/automation": "workspace:*",
+    "@job-search/database": "workspace:*",
+    "@job-search/integrations": "workspace:*",
+    "@job-search/shared": "workspace:*",
+    "bullmq": "^5.45.0",
+    "dotenv": "^16.4.0",
+    "imapflow": "^2.12.3",
+    "ioredis": "^5.6.0",
+    "mailparser": "^3.15.4",
+    "pino": "^9.6.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/mailparser": "^3.10.0"
+  }
+}

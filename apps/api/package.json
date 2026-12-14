@@ -1,0 +1,40 @@
+{
+  "name": "@job-search/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@job-search/ai": "workspace:*",
+    "@job-search/database": "workspace:*",
+    "@job-search/integrations": "workspace:*",
+    "@job-search/shared": "workspace:*",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "adm-zip": "^0.6.1",
+    "bullmq": "^5.45.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.0",
+    "ioredis": "^5.6.0",
+    "jsonwebtoken": "^9.0.2",
+    "pino": "^9.6.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.0.0",
+    "@types/adm-zip": "^0.5.7",
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.9",
+    "@types/multer": "^1.4.12"
+  }
+}

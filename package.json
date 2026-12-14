@@ -1,0 +1,31 @@
+{
+  "name": "job-search-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Job Search Agent — busca inteligente de vagas e gerenciamento semiautomático de candidaturas",
+  "scripts": {
+    "predev": "pnpm --filter \"./packages/*\" build",
+    "dev": "concurrently -n api,worker,web -c cyan,yellow,green \"pnpm --filter @job-search/api dev\" \"pnpm --filter @job-search/worker dev\" \"pnpm --filter @job-search/web dev\"",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "test:integration": "pnpm --env-file=.env -r test:integration",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "db:generate": "pnpm --filter @job-search/database db:generate",
+    "db:migrate": "pnpm --env-file=.env --filter @job-search/database db:migrate",
+    "db:seed": "pnpm --env-file=.env --filter @job-search/database db:seed",
+    "auth:reset-password": "pnpm --env-file=.env --filter @job-search/database auth:reset-password"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.24.0",
+    "@types/node": "^22.14.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.24.0",
+    "eslint-config-prettier": "^10.1.0",
+    "prettier": "^3.5.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.29.0",
+    "vitest": "^3.1.0"
+  }
+}
